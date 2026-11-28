@@ -7,7 +7,7 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).parent
 CSV_PATH = BASE_DIR / "data" / "christ_campus_pulse_data.csv"
-DB_PATH = BASE_DIR / "data" / "campus_pulse.db"
+DB_PATH = BASE_DIR / "data" / "unispace.db"
 TABLE = "readings"
 
 
