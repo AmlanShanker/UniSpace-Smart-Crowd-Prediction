@@ -1,12 +1,12 @@
 <!--
-  CHRIST Campus Pulse
+  CHRIST UniSpace
   README designed for GitHub: clickable navigation, expandable walkthroughs,
   and a Mermaid architecture diagram.
 -->
 
 <div align="center">
 
-# 🟣 CHRIST Campus Pulse
+# 🟣 CHRIST UniSpace
 
 ### A smart campus monitoring, crowd analytics & SQLite-powered dashboard
 
@@ -38,7 +38,7 @@ Explore campus-space activity, compare occupancy patterns, and understand how cr
 
 ## 🚀 Dashboard tour
 
-Open the **[live Campus Pulse dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/)** and use the sidebar to adjust the observation period and selected campus locations. The metrics and visualizations respond to the selected filters.
+Open the **[live UniSpace dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/)** and use the sidebar to adjust the observation period and selected campus locations. The metrics and visualizations respond to the selected filters.
 
 <details>
 <summary><strong>01 · Overview</strong> — campus-wide snapshot</summary>
@@ -94,7 +94,7 @@ Open the **[live Campus Pulse dashboard](https://campus-pulse-smart-crowd-predic
 
 ## 🧠 How the analytics work
 
-Campus Pulse applies filters to the selected observations and calculates descriptive statistics from the resulting records.
+UniSpace applies filters to the selected observations and calculates descriptive statistics from the resulting records.
 
 | Measure | Meaning |
 |---|---|
@@ -255,7 +255,7 @@ The application processes data in this order:
 
 ## ⚠️ Project scope & disclaimer
 
-CHRIST Campus Pulse is an independent academic prototype developed for the **MCA Python Programming course (MCA411-2)**.
+CHRIST UniSpace is an independent academic prototype developed for the **MCA Python Programming course (MCA411-2)**.
 
 - It is not an official CHRIST University system.
 - It is not affiliated with, endorsed by, or operated by CHRIST University.
@@ -267,7 +267,7 @@ CHRIST Campus Pulse is an independent academic prototype developed for the **MCA
 
 <div align="center">
 
-**CHRIST Campus Pulse** · Built with Python, Streamlit, Pandas, Plotly & SQLite
+**CHRIST UniSpace** · Built with Python, Streamlit, Pandas, Plotly & SQLite
 
 [🚀 Open dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [⭐ View repository](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction)
 
