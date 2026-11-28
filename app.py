@@ -128,7 +128,7 @@ def style_fig(fig, height=340, title=None, legend=False):
                     bgcolor="rgba(0,0,0,0)", font=dict(size=11)),
         hoverlabel=dict(bgcolor="#1a2a42", bordercolor="#526783", font=dict(color="#f8fbff", size=12)),
         transition=dict(duration=800, easing="cubic-in-out"),
-        uirevision="campus-pulse",
+        uirevision="unispace",
     )
     fig.update_xaxes(showgrid=False, automargin=True, zeroline=False,
                      linecolor="rgba(148,163,184,.22)", tickfont=dict(color="#aebed4"))
@@ -204,7 +204,7 @@ if "welcomed" not in st.session_state:
 with st.sidebar:
     st.markdown('<div class="eyebrow">CHRIST University · MCA 411-2</div>'
                 '<div class="side-title">🟣 UniSpace</div>', unsafe_allow_html=True)
-    st.caption("Campus intelligence dashboard")
+    st.caption("UniSpace campus intelligence dashboard")
     st.divider()
     st.markdown("**Filters**")
     date_range = st.date_input("Observation period", value=(min_date, max_date),
