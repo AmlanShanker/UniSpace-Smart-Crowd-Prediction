@@ -39,19 +39,30 @@ def ensure_database():
     return len(csv_data)
 
 
+def _ensure_readings_table():
+    """Rebuild the local database if the SQLite file exists without its readings table."""
+    with closing(get_connection()) as conn:
+        ready = table_exists(conn)
+    if not ready:
+        ensure_database()
+
+
 def get_locations():
+    _ensure_readings_table()
     with closing(get_connection()) as conn:
         rows = conn.execute(f"SELECT DISTINCT Location FROM {TABLE} ORDER BY Location").fetchall()
     return [row[0] for row in rows]
 
 
 def get_date_bounds():
+    _ensure_readings_table()
     with closing(get_connection()) as conn:
         low, high = conn.execute(f"SELECT MIN(Date), MAX(Date) FROM {TABLE}").fetchone()
     return date.fromisoformat(low), date.fromisoformat(high)
 
 
 def fetch_readings(start_date, end_date, locations):
+    _ensure_readings_table()
     if not locations:
         return pd.DataFrame()
     placeholders = ",".join("?" for _ in locations)
