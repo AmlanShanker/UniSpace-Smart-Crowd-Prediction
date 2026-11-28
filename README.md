@@ -17,7 +17,7 @@ Explore campus-space activity, compare occupancy patterns, and understand how cr
 [![Streamlit](https://img.shields.io/badge/Built_with-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![License](https://img.shields.io/badge/Project-Academic_Prototype-64748b?style=for-the-badge)](#project-scope--disclaimer)
 
-**[Launch dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [Browse source code](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction) · [Report an issue](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction/issues)**
+**[Launch dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [Browse source code](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction) · [Report an issue](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction/issues)**
 
 </div>
 
@@ -156,8 +156,8 @@ The bundled records are synthetic demonstration data. They are not official CHRI
 Clone the repository:
 
 ```powershell
-git clone https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction.git
-cd Campus-Pulse-Smart-Crowd-Prediction
+git clone https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction.git
+cd UniSpace-Smart-Crowd-Prediction
 ```
 
 Create and activate a virtual environment:
@@ -181,8 +181,8 @@ streamlit run app.py
 <summary><strong>macOS · Linux</strong></summary>
 
 ```bash
-git clone https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction.git
-cd Campus-Pulse-Smart-Crowd-Prediction
+git clone https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction.git
+cd UniSpace-Smart-Crowd-Prediction
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -224,7 +224,7 @@ The app requires the source files, `requirements.txt`, and bundled CSV dataset t
 ## 🗂️ Project structure
 
 ```text
-Campus-Pulse-Smart-Crowd-Prediction/
+UniSpace-Smart-Crowd-Prediction/
 ├── app.py                         # Streamlit dashboard and visualizations
 ├── db.py                          # SQLite initialization and query helpers
 ├── data/
@@ -269,6 +269,6 @@ CHRIST UniSpace is an independent academic prototype developed for the **MCA Pyt
 
 **CHRIST UniSpace** · Built with Python, Streamlit, Pandas, Plotly & SQLite
 
-[🚀 Open dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [⭐ View repository](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction)
+[🚀 Open dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [⭐ View repository](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction)
 
 </div>
