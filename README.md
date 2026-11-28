@@ -1,123 +1,274 @@
-# CHRIST Campus Pulse
+<!--
+  CHRIST Campus Pulse
+  README designed for GitHub: clickable navigation, expandable walkthroughs,
+  and a Mermaid architecture diagram.
+-->
 
-**A Smart Campus Monitoring, Crowd Analytics & Prediction Dashboard**  
-An academic dashboard built with **Python, Streamlit, Pandas and Plotly** for the MCA Python Programming course (MCA411-2).
+<div align="center">
 
-## Live dashboard
+# 🟣 CHRIST Campus Pulse
 
-Explore the deployed application: **[CHRIST Campus Pulse – Open Dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/)**
+### A smart campus monitoring, crowd analytics & SQLite-powered dashboard
 
-> **Data notice:** This project uses a bundled synthetic dataset for demonstration. It does not use live student data, official CHRIST University telemetry, or real-time campus sensors. Location names and capacity figures are illustrative.
+Explore campus-space activity, compare occupancy patterns, and understand how crowd conditions vary by location and time.
 
-## What the dashboard does
+[![Open live dashboard](https://img.shields.io/badge/🚀_Open-Live_Dashboard-7c5ce7?style=for-the-badge)](https://campus-pulse-smart-crowd-prediction.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Built_with-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![License](https://img.shields.io/badge/Project-Academic_Prototype-64748b?style=for-the-badge)](#project-scope--disclaimer)
 
-Campus Pulse presents campus-space activity through five focused views. Use the shared sidebar filters to select an observation date range and one or more locations; the charts and summary metrics update to reflect that selection.
+**[Launch dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [Browse source code](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction) · [Report an issue](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction/issues)**
 
-| Dashboard view | What you can explore |
-| --- | --- |
-| **Overview** | Campus-wide occupancy KPIs, daily activity trends, average utilization by location and crowd-level distribution. |
-| **Crowd intelligence** | Location-by-time occupancy heatmap, crowd-level readings by location and occupancy spread. |
-| **Library** | Average occupancy, estimated free seats, peak and quiet study periods, weekday patterns, daily breakdown and CSV export. |
-| **Cafeteria** | Average and peak estimated waiting times, occupancy by time slot and daily waiting-time trends. |
-| **Smart insights** | Highest-occupancy location/time combinations, estimated waiting-time highlights and a historical-average baseline. |
+</div>
 
-The interface uses a dark theme, responsive layouts, subtle transitions and reduced-motion support. It is a dashboard only: there are no student accounts, login screens or data-entry forms.
+---
 
-## Smart Insights: how the estimates work
+## 🧭 Explore this project
 
-Smart Insights groups the selected historical observations by **location** and **time slot**, then calculates average occupancy and average waiting time for each group. It highlights the busiest combinations and displays the highest-occupancy results.
+| | Section | What you'll find |
+|---|---|---|
+| 🚀 | [Dashboard tour](#-dashboard-tour) | The five views and what each one shows |
+| 🧠 | [How the analytics work](#-how-the-analytics-work) | Metrics, filters, and the historical-average approach |
+| 🗃️ | [Data & SQLite](#️-data--sqlite) | Dataset, database initialization, and persistence notes |
+| 🧰 | [Technology](#-technology-stack) | Libraries and tools used |
+| ⚡ | [Run locally](#-run-locally) | Copy-and-paste setup commands |
+| ☁️ | [Deployment](#️-deployment) | Streamlit Community Cloud setup |
+| 🗂️ | [Project structure](#️-project-structure) | Key files and folders |
+| ⚠️ | [Scope & disclaimer](#️-project-scope--disclaimer) | Important limitations of the prototype |
 
-This is a **historical-average baseline**, not a trained machine-learning model, predictive AI system or live forecast. The estimates describe patterns in the selected synthetic demonstration data only.
+## 🚀 Dashboard tour
 
-## Dataset
+Open the **[live Campus Pulse dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/)** and use the sidebar to adjust the observation period and selected campus locations. The metrics and visualizations respond to the selected filters.
 
-Bundled file: `data/christ_campus_pulse_data.csv`
+<details>
+<summary><strong>01 · Overview</strong> — campus-wide snapshot</summary>
 
-The dataset contains **1,440 synthetic observations** across **30 dates** (19 October–17 November 2026), **8 illustrative campus locations** and **6 daily time slots**.
+- Average occupancy and share of high-crowd readings.
+- Busiest location and number of selected locations.
+- Daily average occupancy trends by location.
+- Average capacity utilization and crowd-condition distribution.
+- A short observation highlighting the busiest selected location.
 
-The records include:
+</details>
 
-- Observation date, time, weekday and location
-- Crowd-level category
-- Occupancy and assumed capacity
-- Estimated waiting time in minutes
-- Estimated available seats
-- Data-type label
+<details>
+<summary><strong>02 · Crowd intelligence</strong> — compare places and time slots</summary>
 
-Occupancy percentages and summary values are calculated by the dashboard from these fields. Capacity, seat availability and waiting times are illustrative values—not measurements of actual campus facilities.
+- Average occupancy by location and time slot.
+- An animated time-slot replay showing how occupancy varies through the day.
+- A location/time heatmap.
+- Crowd-level counts and occupancy distributions by location.
 
-## Run locally
+</details>
 
-Python 3.10 or later is recommended.
+<details>
+<summary><strong>03 · Library</strong> — understand study-space patterns</summary>
 
-1. Clone the repository and open its folder:
+- Average and peak occupancy.
+- Estimated available seats and assumed capacity.
+- Busiest and quietest average time slots.
+- Weekly and daily utilization patterns.
+- An expandable daily breakdown with CSV export.
 
-   ```bash
-   git clone https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction.git
-   cd Campus-Pulse-Smart-Crowd-Prediction
-   ```
+</details>
 
-2. (Optional) Create and activate a virtual environment:
+<details>
+<summary><strong>04 · Cafeteria</strong> — explore estimated queue patterns</summary>
 
-   **Windows PowerShell**
-   ```powershell
-   python -m venv .venv
-   .venv\\Scripts\\Activate.ps1
-   ```
+- Average and peak estimated waiting time.
+- Average occupancy alongside estimated wait.
+- Waiting-time trends across the selected dates.
 
-   **macOS / Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+</details>
 
-3. Install the application dependencies and launch Streamlit:
+<details>
+<summary><strong>05 · Conclusions</strong> — summarize the selected period</summary>
 
-   ```bash
-   python -m pip install -r requirements.txt
-   streamlit run app.py
-   ```
+- Busiest and quietest selected locations.
+- Peak and quietest time slots.
+- Location occupancy ranking.
+- Weekday versus weekend averages.
+- Key findings and a location summary table.
 
-Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser.
+</details>
 
-## Quality checks
+## 🧠 How the analytics work
 
-The repository includes automated dataset tests and a GitHub Actions quality-check workflow. To run the checks locally:
+Campus Pulse applies filters to the selected observations and calculates descriptive statistics from the resulting records.
+
+| Measure | Meaning |
+|---|---|
+| **Occupancy (%)** | Occupancy divided by the dataset's assumed capacity, multiplied by 100 |
+| **Average occupancy** | Mean occupancy percentage for the selected records |
+| **High-crowd share** | Percentage of selected records categorized as `High` |
+| **Estimated waiting time** | Waiting-time value supplied by the demonstration dataset |
+| **Estimated available seats** | Available-seat value supplied by the demonstration dataset |
+
+### Crowd rating guide
+
+| Average occupancy | Dashboard interpretation |
+|---:|---|
+| Below 40% | 🟢 Quiet |
+| 40% to below 70% | 🟡 Moderate |
+| 70% and above | 🔴 Busy |
+
+### What “smart insights” means here
+
+The dashboard summarizes historical observations by location and time slot. These are **descriptive historical averages**. The current implementation does not train a machine-learning model, generate a live forecast, or receive live campus sensor readings.
+
+## 🗃️ Data & SQLite
+
+The dashboard reads a bundled demonstration dataset and queries it through SQLite.
+
+- **CSV source:** `data/christ_campus_pulse_data.csv`
+- **SQLite file:** `data/campus_pulse.db`
+- **SQLite table:** `readings`
+- **Database module:** `db.py`
+
+At startup, `db.py` creates the `data/` directory if needed, checks whether the `readings` table exists, and seeds or refreshes the table from the bundled CSV when the stored row count differs from the CSV row count. The app then queries the selected date range and locations from SQLite.
+
+> [!IMPORTANT]
+> The SQLite file is generated runtime data and is intentionally excluded from Git with `.gitignore`. Streamlit Community Cloud's local filesystem is not durable storage: a generated SQLite file can be lost when the app restarts or is redeployed. The bundled CSV is the reproducible source used to rebuild the demonstration database. Do not use this local SQLite setup as permanent storage for user-submitted or operational records.
+
+### Data integrity & privacy note
+
+The bundled records are synthetic demonstration data. They are not official CHRIST University telemetry, real student data, or measurements from live campus sensors. Location names, capacities, available seats, and waiting times are illustrative.
+
+## 🧰 Technology stack
+
+| Technology | Role |
+|---|---|
+| [Python](https://www.python.org/) | Application language |
+| [Streamlit](https://streamlit.io/) | Interactive dashboard and filters |
+| [Pandas](https://pandas.pydata.org/) | Data loading, transformation, and aggregation |
+| [Plotly](https://plotly.com/python/) | Interactive charts and visualizations |
+| [SQLite](https://www.sqlite.org/) | Local analytical data store |
+| [GitHub](https://github.com/) | Source control |
+| [Streamlit Community Cloud](https://share.streamlit.io/) | Hosted dashboard |
+
+## ⚡ Run locally
+
+**Prerequisite:** Python 3.10 or later.
+
+<details open>
+<summary><strong>Windows · PowerShell (VS Code terminal)</strong></summary>
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction.git
+cd Campus-Pulse-Smart-Crowd-Prediction
+```
+
+Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies and start the app:
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+</details>
+
+<details>
+<summary><strong>macOS · Linux</strong></summary>
 
 ```bash
-python -m pip install -r requirements.txt -r requirements-dev.txt
-python -m compileall -q app.py
+git clone https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction.git
+cd Campus-Pulse-Smart-Crowd-Prediction
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+</details>
+
+Streamlit prints a local address, usually **http://localhost:8501**. Open it in your browser. On first launch, the application initializes the SQLite database from the bundled CSV.
+
+### Optional: run quality checks
+
+If the repository's development dependencies are installed:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m compileall -q app.py db.py
 pytest -q
 ```
 
-## Deploy with Streamlit Community Cloud
+## ☁️ Deployment on Streamlit Community Cloud
 
-1. Push or merge the reviewed project changes to the repository's `main` branch.
-2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in.
-3. Create a new app and select this GitHub repository.
-4. Choose branch `main` and set the main file path to `app.py`.
-5. Deploy the app.
+1. Push the project to a GitHub repository.
+2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
+3. Create an app and select this repository.
+4. Set the branch to `main`.
+5. Set the main file path to `app.py`.
+6. Deploy.
 
-The app reads its CSV from the repository's `data/` directory, so keep the bundled dataset in place when deploying. No secrets, external API keys or database configuration are required by the current implementation.
+The app requires the source files, `requirements.txt`, and bundled CSV dataset to be present in the repository. Streamlit Community Cloud monitors the connected GitHub branch and deploys committed changes.
 
-## Project structure
+**Live app:** [campus-pulse-smart-crowd-prediction.streamlit.app](https://campus-pulse-smart-crowd-prediction.streamlit.app/)
+
+> **Deployment note:** The app can initialize its SQLite database from the CSV when it starts, but the generated database is not persistent cloud storage. For durable records in a future version, connect a managed external database and keep credentials in Streamlit secrets rather than committing them to Git.
+
+## 🗂️ Project structure
 
 ```text
-.
-├── app.py
+Campus-Pulse-Smart-Crowd-Prediction/
+├── app.py                         # Streamlit dashboard and visualizations
+├── db.py                          # SQLite initialization and query helpers
 ├── data/
-│   └── christ_campus_pulse_data.csv
+│   └── christ_campus_pulse_data.csv  # Bundled synthetic source dataset
 ├── tests/
-│   └── test_dataset.py
+│   └── test_dataset.py             # Dataset checks
 ├── .streamlit/
-│   └── config.toml
-├── requirements.txt
-├── requirements-dev.txt
+│   └── config.toml                 # Streamlit configuration
+├── .gitignore                      # Excludes local DBs, secrets, and caches
+├── requirements.txt                # Runtime dependencies
+├── requirements-dev.txt            # Development/test dependencies
 └── README.md
 ```
 
-## Academic scope and disclaimer
+The generated `data/campus_pulse.db` file is intentionally not tracked by Git.
 
-CHRIST Campus Pulse is an independent academic prototype created for MCA411-2. It demonstrates dashboard design, data filtering, exploratory analysis and clear presentation of historical averages using Python.
+## 🧩 Application flow
 
-It is **not** an official CHRIST University system, is not affiliated with or endorsed by the University, and must not be used to infer actual campus occupancy or operational conditions.
+```mermaid
+flowchart TD
+    A["Bundled CSV dataset"] --> B["db.py: initialize SQLite"]
+    B --> C[("SQLite · readings table")]
+    C --> D["Date and location filters"]
+    D --> E["Pandas aggregations"]
+    E --> F["Streamlit dashboard"]
+    F --> G["Plotly charts, KPIs and CSV export"]
+```
+
+## ⚠️ Project scope & disclaimer
+
+CHRIST Campus Pulse is an independent academic prototype developed for the **MCA Python Programming course (MCA411-2)**.
+
+- It is not an official CHRIST University system.
+- It is not affiliated with, endorsed by, or operated by CHRIST University.
+- It does not access real student records, live campus sensors, or official occupancy systems.
+- All occupancy, capacity, seat availability, and waiting-time values are illustrative.
+- Dashboard summaries describe the selected demonstration records; they should not be used for real-time decisions.
+
+---
+
+<div align="center">
+
+**CHRIST Campus Pulse** · Built with Python, Streamlit, Pandas, Plotly & SQLite
+
+[🚀 Open dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [⭐ View repository](https://github.com/AmlanShanker/Campus-Pulse-Smart-Crowd-Prediction)
+
+</div>
