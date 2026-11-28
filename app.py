@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 from db import ensure_database, fetch_readings, get_date_bounds, get_locations
 
 st.set_page_config(
-    page_title="Campus Pulse | CHRIST University",
+    page_title="UniSpace | CHRIST University",
     page_icon="🟣",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -203,7 +203,7 @@ if "welcomed" not in st.session_state:
 
 with st.sidebar:
     st.markdown('<div class="eyebrow">CHRIST University · MCA 411-2</div>'
-                '<div class="side-title">🟣 Campus Pulse</div>', unsafe_allow_html=True)
+                '<div class="side-title">🟣 UniSpace</div>', unsafe_allow_html=True)
     st.caption("Campus intelligence dashboard")
     st.divider()
     st.markdown("**Filters**")
@@ -241,7 +241,7 @@ location_count = filtered["Location"].nunique()
 st.markdown(
     '<div class="topbar"><div>'
     '<div class="eyebrow">Campus intelligence · MCA 411-2</div>'
-    '<div class="brand-title">Campus Pulse</div></div>'
+    '<div class="brand-title">UniSpace</div></div>'
     '<div class="chips">'
     f'<span class="chip"><b>PERIOD</b>{start_date:%d %b} – {end_date:%d %b %Y}</span>'
     f'<span class="chip"><b>LOCATIONS</b>{location_count} selected</span>'
@@ -402,7 +402,7 @@ with pages[2]:
                          use_container_width=True, hide_index=True)
             st.download_button("Download library summary (CSV)",
                                detail.to_csv(index=False).encode("utf-8"),
-                               file_name="campus_pulse_library_summary.csv", mime="text/csv")
+                               file_name="unispace_library_summary.csv", mime="text/csv")
 
 with pages[3]:
     page_intro("Cafeteria", "Find a calmer queue",
@@ -526,6 +526,6 @@ with pages[4]:
     st.dataframe(summary_table.round(1), use_container_width=True, hide_index=True)
 
 st.divider()
-st.caption("CHRIST Campus Pulse · MCA Python Programming · MCA411-2. Independent academic prototype using "
+st.caption("CHRIST UniSpace · MCA Python Programming · MCA411-2. Independent academic prototype using "
            f"synthetic demonstration data. Not affiliated with or endorsed by CHRIST University. "
            f"{total_observations:,} readings in view.")
