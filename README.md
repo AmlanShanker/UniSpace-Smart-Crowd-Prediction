@@ -243,15 +243,15 @@ The generated `data/campus_pulse.db` file is intentionally not tracked by Git.
 
 ## 🧩 Application flow
 
-```mermaid
-flowchart TD
-    A["Bundled CSV dataset"] --> B["db.py: initialize SQLite"]
-    B --> C[("SQLite · readings table")]
-    C --> D["Date and location filters"]
-    D --> E["Pandas aggregations"]
-    E --> F["Streamlit dashboard"]
-    F --> G["Plotly charts, KPIs and CSV export"]
-```
+The application processes data in this order:
+
+1. **Bundled CSV dataset** — provides the synthetic demonstration records.
+2. **db.py initializes SQLite** — creates or refreshes the local database from the CSV.
+3. **SQLite readings table** — stores the records queried by the dashboard.
+4. **Date and location filters** — narrow the records to the selected observation period and campus locations.
+5. **Pandas aggregations** — calculate occupancy summaries and other descriptive metrics.
+6. **Streamlit dashboard** — presents the filtered results.
+7. **Plotly charts, KPIs and CSV export** — display the insights and let users export the relevant data.
 
 ## ⚠️ Project scope & disclaimer
 
