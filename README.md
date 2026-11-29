@@ -12,12 +12,12 @@
 
 Explore campus-space activity, compare occupancy patterns, and understand how crowd conditions vary by location and time.
 
-[![Open live dashboard](https://img.shields.io/badge/🚀_Open-Live_Dashboard-7c5ce7?style=for-the-badge)](https://campus-pulse-smart-crowd-prediction.streamlit.app/)
+[![Open live dashboard](https://img.shields.io/badge/🚀_Open-Live_Dashboard-7c5ce7?style=for-the-badge)](https://unispace-smart-crowd-prediction.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Built_with-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![License](https://img.shields.io/badge/Project-Academic_Prototype-64748b?style=for-the-badge)](#project-scope--disclaimer)
 
-**[Launch dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [Browse source code](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction) · [Report an issue](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction/issues)**
+**[Launch dashboard](https://unispace-smart-crowd-prediction.streamlit.app/) · [Browse source code](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction) · [Report an issue](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction/issues)**
 
 </div>
 
@@ -38,7 +38,7 @@ Explore campus-space activity, compare occupancy patterns, and understand how cr
 
 ## 🚀 Dashboard tour
 
-Open the **[live UniSpace dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/)** and use the sidebar to adjust the observation period and selected campus locations. The metrics and visualizations respond to the selected filters.
+Open the **[live UniSpace dashboard](https://unispace-smart-crowd-prediction.streamlit.app/)** and use the sidebar to adjust the observation period and selected campus locations. The metrics and visualizations respond to the selected filters.
 
 <details>
 <summary><strong>01 · Overview</strong> — campus-wide snapshot</summary>
@@ -217,7 +217,7 @@ pytest -q
 
 The app requires the source files, `requirements.txt`, and bundled CSV dataset to be present in the repository. Streamlit Community Cloud monitors the connected GitHub branch and deploys committed changes.
 
-**Live app:** [campus-pulse-smart-crowd-prediction.streamlit.app](https://campus-pulse-smart-crowd-prediction.streamlit.app/)
+**Live app:** [campus-pulse-smart-crowd-prediction.streamlit.app](https://unispace-smart-crowd-prediction.streamlit.app/)
 
 > **Deployment note:** The app can initialize its SQLite database from the CSV when it starts, but the generated database is not persistent cloud storage. For durable records in a future version, connect a managed external database and keep credentials in Streamlit secrets rather than committing them to Git.
 
@@ -269,6 +269,6 @@ CHRIST UniSpace is an independent academic prototype developed for the **MCA Pyt
 
 **CHRIST UniSpace** · Built with Python, Streamlit, Pandas, Plotly & SQLite
 
-[🚀 Open dashboard](https://campus-pulse-smart-crowd-prediction.streamlit.app/) · [⭐ View repository](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction)
+[🚀 Open dashboard](https://unispace-smart-crowd-prediction.streamlit.app/) · [⭐ View repository](https://github.com/AmlanShanker/UniSpace-Smart-Crowd-Prediction)
 
 </div>
