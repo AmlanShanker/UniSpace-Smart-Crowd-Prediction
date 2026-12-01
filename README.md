@@ -217,7 +217,7 @@ pytest -q
 
 The app requires the source files, `requirements.txt`, and bundled CSV dataset to be present in the repository. Streamlit Community Cloud monitors the connected GitHub branch and deploys committed changes.
 
-**Live app:** [campus-pulse-smart-crowd-prediction.streamlit.app](https://unispace-smart-crowd-prediction.streamlit.app/)
+**Live app:** [https://unispace-smart-crowd-prediction.streamlit.app/](https://unispace-smart-crowd-prediction.streamlit.app/)
 
 > **Deployment note:** The app can initialize its SQLite database from the CSV when it starts, but the generated database is not persistent cloud storage. For durable records in a future version, connect a managed external database and keep credentials in Streamlit secrets rather than committing them to Git.
 
